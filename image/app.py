@@ -21,7 +21,7 @@ logging.info(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [START] started 
 
 current_model = None
 
-def load_model(model_id, device, torch_dtype):
+def load_model(model_id, device, dtype):
     try:
         global current_model
         print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [START] [load_model] trying to load model: {model_id}')
@@ -29,7 +29,7 @@ def load_model(model_id, device, torch_dtype):
         if current_model is None:
             current_model = StableDiffusionPipeline.from_pretrained(
                 model_id,
-                torch_dtype=torch_dtype,
+                dtype=dtype,
                 use_safetensors=True
             ).to(device)
             
@@ -38,10 +38,10 @@ def load_model(model_id, device, torch_dtype):
         print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [START] [load_model] [error] Failed to load model: {e}')
         raise
 
-def generate_image(model_id, prompt, device, torch_dtype, output_path):
+def generate_image(model_id, prompt, device, dtype, output_path):
     try:
         print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [generate_image] trying to load model: {model_id}')
-        load_model(model_id, device, torch_dtype)
+        load_model(model_id, device, dtype)
         print(f'[{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}] [generate_image] Model loaded!')
         
         start_time = time.time()
